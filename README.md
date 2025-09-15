@@ -1,4 +1,4 @@
-<h1 align="center"><a href="" target="_blank">Task Management - Front End (React)</a></h1>
+<h1 align="center"><a href="" target="_blank">Task Management - Frontend (React)</a></h1>
 
 <p align="center">
 
