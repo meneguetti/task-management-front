@@ -36,9 +36,18 @@ export default function FilterModal({ onClose, onApply }){
 
   return (
     <div className="modal" onClick={(e)=>{ if(e.target.classList.contains('modal')) onClose() }}>
+      <div className="modal-container">
         <div className="modal-header">
             <span className="modal-title">Filter Tasks</span>
-            <span className="close-modal" onClick={onClose}>x</span>
+            <div className="modal-header-actions">
+                <button
+                    className="icon-button close-icon"
+                    onClick={onClose}
+                    title="Close"
+                >
+                    ✕
+                </button>
+            </div>
         </div>   
         <div className="modal-content">
             <fieldset>
@@ -74,6 +83,7 @@ export default function FilterModal({ onClose, onApply }){
                 <button onClick={apply}>Apply</button>
             </div>
         </div>
+      </div>
     </div>
   )
 }

@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { updateTaskApi, deleteTaskApi } from '../api'
+import { Trash } from "lucide-react";
 
 export default function EditTaskModal({ task, onClose, onUpdate, onDelete, notify }){
   const [title, setTitle] = useState(task.title)
@@ -38,34 +39,55 @@ export default function EditTaskModal({ task, onClose, onUpdate, onDelete, notif
 
     function showEditTask() {
         return <>
-            <div className="modal-header">
-                <span className="modal-title">Edit Task #{task.id}</span>
-                <span className="close-modal" onClick={onClose}>x</span>
-            </div>   
-            <div className="modal-content">
-                <label>Title</label>
-                <input value={title} onChange={e=>setTitle(e.target.value)} onBlur={()=>handleBlur('title', title)} />
-                <label>Description</label>
-                <textarea value={description} onChange={e=>setDescription(e.target.value)} onBlur={()=>handleBlur('description', description)} />
-                <label>Status</label>
-                <select value={status} onChange={e=>setStatus(e.target.value)} onBlur={()=>handleBlur('status', status)}>
-                <option value="backlog">Backlog</option>
-                <option value="todo">Todo</option>
-                <option value="in_progress">In Progress</option>
-                <option value="done">Done</option>
-                </select>
-                <label>Priority</label>
-                <select value={priority} onChange={e=>setPriority(e.target.value)} onBlur={()=>handleBlur('priority', priority)}>
-                <option value="low">Low</option>
-                <option value="medium">Medium</option>
-                <option value="high">High</option>
-                </select>
-                <label>Due Date</label>
-                <input type="date" value={dueDate} onChange={e=>setDueDate(e.target.value)} onBlur={()=>handleBlur('due_date', dueDate)} />
-
-                <div className="modal-actions">
-                <button onClick={() => setShowDeleteModal(true)}>Delete</button>
+              <div className="modal-header">
+                <span className="modal-title">Edit Task #{task.id} <button
+                        className="icon-button delete-icon"
+                        onClick={() => setShowDeleteModal(true)}
+                        title="Delete task"
+                    >
+                        <Trash size={18} />
+                    </button></span>
+                
+                <div className="edit-modal-header-actions">
+                    <button
+                        className="icon-button close-icon"
+                        onClick={onClose}
+                        title="Close"
+                    >
+                        ✕
+                    </button>
                 </div>
+            </div>
+            <div className="modal-content">
+                <fieldset>
+                    <legend>Title</legend>
+                    <input value={title} onChange={e=>setTitle(e.target.value)} onBlur={()=>handleBlur('title', title)} />
+                </fieldset>
+                <fieldset>
+                    <legend>Description</legend>
+                    <textarea value={description} onChange={e=>setDescription(e.target.value)} onBlur={()=>handleBlur('description', description)} />
+                </fieldset>
+                <fieldset>
+                    <legend>Status</legend>
+                    <select value={status} onChange={e=>setStatus(e.target.value)} onBlur={()=>handleBlur('status', status)}>
+                        <option value="backlog">Backlog</option>
+                        <option value="todo">Todo</option>
+                        <option value="in_progress">In Progress</option>
+                        <option value="done">Done</option>
+                    </select>
+                </fieldset>
+                <fieldset>
+                    <legend>Priority</legend>
+                    <select value={priority} onChange={e=>setPriority(e.target.value)} onBlur={()=>handleBlur('priority', priority)}>
+                        <option value="low">Low</option>
+                        <option value="medium">Medium</option>
+                        <option value="high">High</option>
+                    </select>
+                </fieldset>
+                <fieldset>
+                    <legend>Due Date</legend>
+                    <input type="date" value={dueDate} onChange={e=>setDueDate(e.target.value)} onBlur={()=>handleBlur('due_date', dueDate)} />
+                </fieldset>
             </div>
         </>
     }
@@ -74,20 +96,29 @@ export default function EditTaskModal({ task, onClose, onUpdate, onDelete, notif
         return <>
             <div className="modal-header">
                 <span className="modal-title">Confirm Delete Task #{task.id}</span>
-                <span className="close-modal" onClick={() => setShowDeleteModal(false)}>x</span>
+                <button
+                    className="icon-button close-icon"
+                    onClick={() => setShowDeleteModal(false)}
+                    title="Close"
+                >
+                    ✕
+                </button>
             </div>
             <div className="modal-content">
-                <p>Are you sure you want to delete this task?</p>
-                <button onClick={deleteTask}>Yes</button>
-                <button onClick={() => setShowDeleteModal(false)}>No</button>
+                <div className="delete-modal-message">Are you sure you want to delete this task?</div>
+                <div className="delete-modal-buttons">
+                    <button className="delete-button" onClick={() => setShowDeleteModal(false)}>No</button>
+                    <button className="delete-button" onClick={deleteTask}>Yes</button>
+                </div>
             </div>   
         </>
     }
 
   return (
       <div className="modal" onClick={(e)=>{ if(e.target.classList.contains('modal')) onClose() }}>
-
-        { showDeleteModal ? showDeleteTaskModal() : showEditTask() }
+        <div className="modal-container">
+            { showDeleteModal ? showDeleteTaskModal() : showEditTask() }
+        </div>
     </div>
   )
 }

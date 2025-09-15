@@ -30,35 +30,55 @@ export default function CreateTaskModal({ onClose, onCreate, notify }){
 
   return (
     <div className="modal" onClick={(e)=>{ if(e.target.classList.contains('modal')) onClose() }}>
+     <div className="modal-container">
       <div className="modal-header">
         <span className="modal-title">Create Task</span>
-        <span className="close-modal" onClick={onClose}>x</span>
+        <div className="modal-header-actions">
+            <button
+                className="icon-button close-icon"
+                onClick={onClose}
+                title="Close"
+            >
+                ✕
+            </button>
+        </div>
       </div>     
       <div className="modal-content">
-        <label>Title</label>
-        <input value={title} onChange={e=>setTitle(e.target.value)} />
-        <label>Description</label>
-        <textarea value={description} onChange={e=>setDescription(e.target.value)} />
-        <label>Status</label>
-        <select value={status} onChange={e=>setStatus(e.target.value)}>
-          <option value="backlog">Backlog</option>
-          <option value="todo">Todo</option>
-          <option value="in_progress">In Progress</option>
-          <option value="done">Done</option>
-        </select>
-        <label>Priority</label>
+        <fieldset>
+            <legend>Title</legend>
+            <input value={title} onChange={e=>setTitle(e.target.value)} />
+        </fieldset>
+        <fieldset>
+            <legend>Description</legend>
+            <textarea value={description} onChange={e=>setDescription(e.target.value)} />
+        </fieldset>
+        <fieldset>
+            <legend>Status</legend>
+            <select value={status} onChange={e=>setStatus(e.target.value)}>
+            <option value="backlog">Backlog</option>
+            <option value="todo">Todo</option>
+            <option value="in_progress">In Progress</option>
+            <option value="done">Done</option>
+            </select>
+        </fieldset>
+        <fieldset>
+        <legend>Priority</legend>
         <select value={priority} onChange={e=>setPriority(e.target.value)}>
           <option value="low">Low</option>
           <option value="medium">Medium</option>
           <option value="high">High</option>
         </select>
-        <label>Due Date</label>
-        <input type="date" value={dueDate} onChange={e=>setDueDate(e.target.value)} />
+        </fieldset>
+        <fieldset>
+            <legend>Due Date</legend>
+            <input type="date" value={dueDate} onChange={e=>setDueDate(e.target.value)} />
+        </fieldset>
 
         <div className="modal-actions">
           <button onClick={submit}>Create</button>
         </div>
       </div>
+      </div> 
     </div>
   )
 }

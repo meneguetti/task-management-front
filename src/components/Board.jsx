@@ -6,6 +6,7 @@ import FilterModal from "./FilterModal";
 import Notification from "./Notification";
 import { fetchTasks } from "../api";
 import echo from "../echo";
+import { Search } from "lucide-react";
 
 const COLUMNS = ["backlog", "todo", "in_progress", "done"];
 const PRIORITIES = { low: "Low", medium: "Medium", high: "High" };
@@ -43,11 +44,11 @@ export default function Board() {
 
     useEffect(() => {
         const channel = echo.channel("task").listen("TaskUpdated", (e) => {
-          //updateRenderedTask(e.task);
           console.log(e.task);
           setTasks(prev =>
             prev.map(t => t.id === e.task.id ? { ...t, ...e.task } : t)
           );
+          notify("Task Updated!", "darkorange");
         });
     
         // Cleanup when component unmounts
@@ -171,10 +172,14 @@ export default function Board() {
         <>
             {notification && <Notification {...notification} />}
             <header className="app-header">
-                <h1>
-                    Task Management Board
-                    <button id="filter-buttom" onClick={() => setShowFilter(true)}>🔍</button>
-                </h1>
+                <h1>Task Management Board</h1>
+                <button
+                    className="filter-button"
+                    onClick={() => setShowFilter(true)}
+                    title="Filter tasks"
+                >
+                    <Search size={16} strokeWidth={2} /> Filter
+                </button>
             </header>
             <main>
                 <div className="board-wrapper">

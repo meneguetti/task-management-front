@@ -1,234 +1,357 @@
+/* Reset & base */
 * {
     box-sizing: border-box;
-}
-body {
-    font-family: Arial, sans-serif;
+  }
+  body {
+    font-family: "Inter", Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background: #f4f4f4;
-}
-h1 {
+    background: #f8fafc;
+    color: #222;
+  }
+  h1 {
     text-align: center;
-    margin-bottom: 20px;
-}
-.board {
+    margin: 20px 0;
+    font-size: 28px;
+    font-weight: 700;
+    color: #334155;
+  }
+  
+  /* Header */
+  .app-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 20px;
+    background: #fff;
+    border-bottom: 1px solid #e5e7eb;
+  }
+  
+  .filter-button {
+    background: #3b82f6;
+    color: #fff;
+    border: none;
+    padding: 8px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .filter-button:hover {
+    background: #2563eb;
+  }
+  .filter-button:active {
+    transform: scale(0.97);
+  }
+
+  /* Board layout */
+  .board {
     display: flex;
     padding: 20px;
     gap: 20px;
     overflow-x: auto;
-}
-.column {
+    align-items: flex-start;
+  }
+  .column {
     flex: 1;
-    background: #fff;
-    border-radius: 8px;
-    padding: 10px;
+    background: #ffffff;
+    border-radius: 12px;
+    padding: 12px;
     display: flex;
     flex-direction: column;
-    min-width: 250px;
-    max-height: 100vh;
+    min-width: 260px;
+    max-height: 90vh;
     overflow-y: auto;
-    position: relative;
-}
-.column-header {
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+  }
+  .column:hover {
+    transform: translateY(-2px);
+  }
+  .column-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 10px;
-}
-.column-title {
-    font-size: 18px;
-    font-weight: bold;
-}
-.column-count {
-    background: #ccc;
+    margin-bottom: 12px;
+  }
+  .column-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  .column-count {
+    background: #e2e8f0;
+    color: #475569;
     border-radius: 12px;
     padding: 2px 8px;
     font-size: 12px;
-}
-.add-task {
+  }
+  .add-task {
     cursor: pointer;
-    font-size: 20px;
-    margin-left: 10px;
-}
-.droppable {
-    flex: 1;
-    padding: 5px;
-    transition: background 0.3s ease;
-}
-.droppable.hover {
-    background: #c8e6c9;
-    border-radius: 4px;
-}
-.task {
-    background: #fff;
+    font-size: 18px;
+    margin-left: 8px;
+    background: #3b82f6;
+    color: #fff;
     border-radius: 6px;
+    padding: 2px 8px;
+    transition: background 0.2s;
+  }
+  .add-task:hover {
+    background: #2563eb;
+  }
+  
+  /* Droppable area */
+  .droppable {
+    flex: 1;
+    padding: 6px;
+    border-radius: 8px;
+    transition: background 0.3s ease;
+  }
+  .droppable.hover {
+    background: #f0f9ff;
+    border: 2px dashed #3b82f6;
+  }
+
+  /* Tasks */
+  .task {
+    background: #fff;
+    border-radius: 8px;
     padding: 10px;
     margin-bottom: 10px;
-    cursor: move;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-}
-.backlog .task {
-    background: #ddd;
-}
-.todo .task {
-    background: #fff;
-}
-.in_progress .task {
-    background: #bbdefb;
-}
-.done .task {
-    background: #c8e6c9;
-}
-.modal,
-.confirm-modal {
-    display: block;
+    cursor: grab;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .task:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* Column-specific colors */
+  .backlog .task {
+    border-left: 4px solid #94a3b8;
+  }
+  .todo .task {
+    border-left: 4px solid #f59e0b;
+  }
+  .in_progress .task {
+    border-left: 4px solid #3b82f6;
+  }
+  .done .task {
+    border-left: 4px solid #22c55e;
+  }
+  
+  /* Modal overlay */
+  .modal {
     position: fixed;
-    top: 10%;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 400px;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
-    z-index: 1000;
-    padding: 0 10px;
-}
-.modal-header {
-    padding: 15px 15px 5px 15px;
+    inset: 0;
     display: flex;
-    justify-content: space-between;
     align-items: center;
-}
-.modal-title {
+    justify-content: center;
+    background: rgba(0, 0, 0, 0.45);
+    z-index: 1000;
+  }
+  .modal-container{
+    background: #fff;
+    border-radius: 12px;
+    width: 420px;
+    max-width: 95%;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+    animation: fadeIn 0.2s ease;
+    position: relative;
+    display: flex; /* Make the container a flexbox */
+    flex-direction: column; /* Stack children vertically */
+  }
+  .modal-content{
+    padding: 10px 20px 20px 20px;
+  }
+  .modal-content h3 {
+    margin-top: 0;
     font-size: 18px;
-    font-weight: bold;
-}
-.modal-content {
-    max-height: 600px;
-    overflow-y: auto;
-    background: white;
-    padding: 5px 15px 15px 15px;
-    border-radius: 8px;
-}
-.modal-content input,
-.modal-content textarea,
-.modal-content select {
+    color: #1e293b;
+  }
+  .modal-content input,
+  .modal-content textarea,
+  .modal-content select {
     width: 100%;
-    padding: 5px;
-    margin: 5px 0;
-}
-.modal-content button {
+    padding: 8px;
+    margin-top: 6px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    font-size: 14px;
+  }
+  .modal-content button {
     padding: 8px 12px;
-    margin-top: 10px;
-}
-.close-button {
-    position: absolute;
-    top: 10px;
-    right: 20px;
-    font-size: 20px;
-    cursor: pointer;
-}
-.delete-button {
-    color: red;
-    font-size: 20px;
-    cursor: pointer;
-    margin-left: 10px;
-}
-.delete-button img {
-    height: 20px;
-}
-.close-modal {
-    cursor: pointer;
-    font-size: 17px;
-}
-.modal-body {
-    margin-top: 10px;
-}
-.form-group {
-    margin-bottom: 10px;
-}
-.form-group label {
-    display: block;
-    font-weight: bold;
-    margin-bottom: 5px;
-}
-.form-group input,
-.form-group textarea,
-.form-group select {
-    width: 100%;
-    padding: 5px;
-    border: 1px solid #ccc;
-    border-radius: 4px;
-}
-fieldset {
+    margin-top: 12px;
     border: none;
-    margin: 10px 0;
+    border-radius: 6px;
+    cursor: pointer;
+    background: #3b82f6;
+    color: #fff;
+    font-weight: 500;
+    transition: background 0.2s;
+  }
+  .modal-content button:hover {
+    background: #2563eb;
+  }
+  
+  /* Modal actions */
+  .modal-actions {
+    display: flex;
+    gap: 8px;
+    justify-content: flex-end;
+    margin-top: 16px;
+  }
+  .close-button {
+    cursor: pointer;
+    font-size: 20px;
+    position: absolute;
+    top: 12px;
+    right: 16px;
+  }
+  
+  /* Delete button */
+  .modal-actions .delete-button, 
+  .delete-modal-buttons .delete-button {
+    background: #ef4444;
+    color: #fff;
+  }
+  .modal-actions .delete-button:hover, 
+  .delete-modal-buttons .delete-button:hover {
+    background: #dc2626;
+  }
+  
+  /* Filter modal */
+  fieldset {
+    border: none;
+    margin: 12px 0;
     padding: 0;
-    margin-inline: 0;
-    border-width: 0;
-}
-fieldset label {
+  }
+  fieldset legend {
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  fieldset label {
     display: flex;
     align-items: center;
     gap: 6px;
+    font-size: 14px;
     margin-left: 5px;
-}
+  }
 
-fieldset input {
-    margin-left: 5px;
-}
-
-fieldset label input[type="checkbox"] {
+  fieldset label input[type="checkbox"] {
     width: auto;
-}
-fieldset legend {
-    font-weight: bold;
-}
-.error {
-    color: red;
-    font-size: 12px;
-}
-.trash {
-    color: red;
-    cursor: pointer;
-    font-size: 18px;
-    margin-left: auto;
-}
-#no-more {
-    text-align: center;
-    color: #666;
-    margin-top: 10px;
-    display: none;
-}
-#notification {
-    color: black;
-    margin-top: 10px;
-    display: none;
-    z-index: 1002;
-
+  }
+  
+  fieldset input {
+    margin-left: 0;
+  }
+  
+  /* Notification */
+  .notification {
     position: fixed;
-    right: 0;
-    /* Optional: Add padding or margin for spacing */
-    margin: 10px;
-}
-#filter-buttom {
-    margin: 0 0 0 10px;
-    padding: 5px;
-    border: 1px lightgray solid;
-    cursor: pointer;
-    vertical-align: middle;
-}
-#filter-modal {
+    right: 16px;
+    top: 5px;
+    justify-content: center;
+    padding: 2px 15px;
+    border-radius: 8px;
+    color: #fff;
+    font-weight: 500;
     z-index: 1001;
-}
-.form-control {
-    display: grid;
-    grid-template-columns: 1em auto;
-    gap: 0.5em;
-}
-.form-control input {
-    width: auto;
-}
-.form-group .form-control {
-    font-weight: normal;
-}
+    box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    animation: fadeIn 0.2s ease;
+  }
+  
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-6px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  
+  /* Responsive */
+  @media (max-width: 900px) {
+    .board {
+      flex-wrap: wrap;
+    }
+    .column {
+      width: 100%;
+    }
+  }
+
+
+  .icon-button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+  }
+  
+  .icon-button:hover {
+    background: rgba(0, 0, 0, 0.05);
+  }
+  
+  .delete-icon {
+    color: #ef4444;
+    display: inline;
+  }
+  .delete-icon:hover {
+    background: rgba(239, 68, 68, 0.1);
+  }
+  
+  .close-icon {
+    font-size: 18px;
+    color: #6b7280;
+  }
+  .close-icon:hover {
+    background: rgba(107, 114, 128, 0.1);
+  }
+
+  .modal-header {
+    padding: 15px 20px 15px 20px;
+    border-bottom: 1px solid #e5e7eb;
+    border-top-left-radius: 12px;
+    border-top-right-radius: 12px;
+    background: #f9fafb;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  
+  .modal-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #1e293b;
+  }
+  
+  .modal-header-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .edit-modal-header-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .delete-modal-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 50%;
+    margin: 0 auto; 
+  }
+
+  .delete-modal-message {
+    text-align: center;
+  }
