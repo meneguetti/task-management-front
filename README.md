@@ -1,10 +1,12 @@
 <h1 align="center"><a href="" target="_blank">Task Management - Frontend (React)</a></h1>
 
+![Demo](demo.png)
+
 ## Presentation Video Demo
 - 3 minutes video
   - https://drive.google.com/file/d/11mDYD_GYjPHDrHDFemVHgPnOpyULIb-P/view
 
-# Packages used
+## Packages used
 - React 18
 - Laravel Echo 2 (For receiving tasks updates via websockets)
 - Pusher JS (Used by Laravel Echo)
